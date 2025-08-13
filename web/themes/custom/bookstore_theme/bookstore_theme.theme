@@ -1,0 +1,49 @@
+<?php
+/**
+ * @file
+ * Theme hooks & preprocess functions for Bookstore Theme.
+ */
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function bookstore_theme_preprocess_page(array &$variables) : void {
+  // Add a hero flag for front page.
+  $variables['has_hero'] = $variables['is_front'];
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function bookstore_theme_preprocess_node(array &$variables) : void {
+  // Example: add a trimmed summary variable.
+  if (!empty($variables['content']['body'][0]['#text'])) {
+    $text = $variables['content']['body'][0]['#text'];
+    $variables['teaser_summary'] = text_summary($text, NULL, 160);
+  }
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function bookstore_theme_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) : void {
+  $login_forms = [
+    'user_login_form',
+    'user_register_form',
+    'user_pass',
+  ];
+  if (in_array($form_id, $login_forms, TRUE)) {
+    $form['#attributes']['class'][] = 'auth-form';
+    foreach (['name','pass','mail'] as $key) {
+      if (isset($form[$key])) {
+        $form[$key]['#attributes']['class'][] = 'auth-input';
+      }
+    }
+    if (isset($form['actions']['submit'])) {
+      $form['actions']['submit']['#attributes']['class'][] = 'btn';
+      $form['actions']['submit']['#attributes']['class'][] = 'btn-primary';
+    }
+  }
+}

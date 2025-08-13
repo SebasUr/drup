@@ -1,0 +1,10 @@
+version: '3.6'
+services:
+  web:
+    environment:
+      - EXTERNAL_DB_HOST=10.0.2.187
+      - EXTERNAL_DB_PORT=3306
+      - EXTERNAL_DB_NAME=drupal
+      - EXTERNAL_DB_USER=admin
+      - EXTERNAL_DB_PASS=admin
+

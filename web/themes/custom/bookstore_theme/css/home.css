@@ -1,0 +1,7 @@
+/* Homepage specific enhancements */
+.home-feature-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem;}
+.home-feature {background:var(--color-surface);padding:1.25rem 1.25rem 1.5rem;border-radius:var(--radius-lg);position:relative;overflow:hidden;box-shadow:var(--shadow-sm);}
+.home-feature:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,180,71,.18),transparent 60%);opacity:.7;}
+.home-feature__icon {font-size:1.75rem;line-height:1;margin-bottom:.75rem;}
+.home-feature__title {margin:0 0 .25rem;font-size:1.1rem;font-weight:600;}
+.home-feature__text {margin:0;color:var(--color-text-dim);font-size:.85rem;line-height:1.4;}

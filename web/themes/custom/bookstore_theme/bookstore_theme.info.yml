@@ -1,0 +1,19 @@
+name: Bookstore Theme
+type: theme
+core_version_requirement: ^10 || ^11
+base theme: stable9
+description: Custom frontend theme for the bookstore.
+package: Custom
+libraries:
+  - bookstore_theme/global
+regions:
+  header: Header
+  primary_menu: Primary menu
+  hero: Hero
+  highlighted: Highlighted
+  breadcrumb: Breadcrumb
+  content: Content
+  sidebar_first: Sidebar first
+  sidebar_second: Sidebar second
+  promo: Promo
+  footer: Footer

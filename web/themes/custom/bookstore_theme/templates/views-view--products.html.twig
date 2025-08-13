@@ -1,0 +1,22 @@
+{# Custom catalog (products) view override.
+   Adjust the file name to match the machine name of the view (products) or add display IDs if needed, e.g.: views-view--products--page-1.html.twig
+#}
+<div class="products-view">
+  <div class="products-header">
+    <h2 class="products-header__title">Catalog</h2>
+    <div class="products-header__filters">
+      <div class="filter-chip" data-filter="new">New</div>
+      <div class="filter-chip" data-filter="popular">Popular</div>
+      <div class="filter-chip" data-filter="sale">On Sale</div>
+    </div>
+  </div>
+  <div class="products-grid">
+    {% for row in rows %}
+      <div class="products-grid__item">{{ row.content }}</div>
+    {% else %}
+      <p>{{ 'No products found.'|t }}</p>
+    {% endfor %}
+  </div>
+  {% if footer %}<div class="view-footer">{{ footer }}</div>{% endif %}
+  {% if pager %}<div class="view-pager">{{ pager }}</div>{% endif %}
+</div>

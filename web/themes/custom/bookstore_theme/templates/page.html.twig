@@ -1,0 +1,85 @@
+{#
+  Custom page template for Bookstore Theme.
+#}
+<!DOCTYPE html>
+<html{{ html_attributes }}>
+  <head>
+    <head-placeholder token="{{ placeholder_token }}">
+    <title>{{ head_title|safe_join(' | ') }}</title>
+    <css-placeholder token="{{ placeholder_token }}">
+    <js-placeholder token="{{ placeholder_token }}">
+  </head>
+  <body{{ attributes.addClass(has_hero ? 'has-hero' : '') }}>
+    <a href="#main-content" class="visually-hidden focusable skip-link">{{ 'Skip to main content'|t }}</a>
+    <header class="site-header">
+      <div class="site-branding">
+        <a href="/" class="logo">MyBookstore</a>
+      </div>
+      {% if page.primary_menu %}
+        <nav class="primary-nav" aria-label="Main navigation">{{ page.primary_menu }}</nav>
+      {% endif %}
+      <div class="site-actions">
+        <a class="action-btn" href="/products">Browse Catalog</a>
+        <a class="action-btn" href="/cart">Cart</a>
+        {% if logged_in %}
+          <a class="action-btn" href="/user">Account</a>
+          <a class="action-btn" href="/user/logout">Logout</a>
+        {% else %}
+          <a class="action-btn" href="/user/login">Login</a>
+          <a class="action-btn" href="/user/register">Sign Up</a>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if has_hero %}
+      <section class="hero">
+        <div class="hero-inner">
+          <h1 class="hero-title">Discover Your Next Favorite Book</h1>
+          <p class="hero-tagline">Curated reads, best-sellers, and indie gems updated daily.</p>
+          <div class="hero-quotes">
+            <figure class="hero-quote">
+              <blockquote>“A room without books is like a body without a soul.”</blockquote>
+              <figcaption>— Cicero</figcaption>
+            </figure>
+            <figure class="hero-quote">
+              <blockquote>“So many books, so little time.”</blockquote>
+              <figcaption>— Frank Zappa</figcaption>
+            </figure>
+            <figure class="hero-quote">
+              <blockquote>“You can never get a cup of tea large enough or a book long enough to suit me.”</blockquote>
+              <figcaption>— C.S. Lewis</figcaption>
+            </figure>
+          </div>
+          <div class="hero-cta-note">Use the navigation to explore the catalog and manage your collection.</div>
+        </div>
+      </section>
+    {% endif %}
+
+    {% if page.highlighted %}<div class="highlighted">{{ page.highlighted }}</div>{% endif %}
+
+    <main id="main-content" class="layout">
+      <div class="content-wrapper">
+        <div class="content" role="main">
+          {{ page.content }}
+        </div>
+        {% if page.sidebar_first %}
+          <aside class="sidebar-first" aria-label="Filters">{{ page.sidebar_first }}</aside>
+        {% endif %}
+        {% if page.sidebar_second %}
+          <aside class="sidebar-second">{{ page.sidebar_second }}</aside>
+        {% endif %}
+      </div>
+      {% if page.promo %}
+        <section class="promo-band">{{ page.promo }}</section>
+      {% endif %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">&copy; {{ 'now'|date('Y') }} MyBookstore</div>
+        <div class="footer-menu">{{ page.footer }}</div>
+      </div>
+    </footer>
+    <js-bottom-placeholder token="{{ placeholder_token }}">
+  </body>
+</html>

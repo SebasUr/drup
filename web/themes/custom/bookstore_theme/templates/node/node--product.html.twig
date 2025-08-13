@@ -1,0 +1,20 @@
+{# Full product page #}
+<article{{ attributes.addClass('product-full') }}>
+  <header class="product-full__header">
+    <h1 class="product-full__title">{{ label }}</h1>
+    {% if content.field_author %}<div class="product-full__author">By {{ content.field_author }}</div>{% endif %}
+  </header>
+  <div class="product-full__layout">
+    <div class="product-full__media">
+      {% if content.field_cover_image %}{{ content.field_cover_image }}{% endif %}
+    </div>
+    <div class="product-full__details">
+      {% if content.field_price %}<div class="product-full__price">{{ content.field_price }}</div>{% endif %}
+      <div class="product-full__body">{{ content.body }}</div>
+      <div class="product-full__buy">
+  {# Commerce add to cart form will render in content if configured; removed custom link. #}
+      </div>
+    </div>
+  </div>
+  <footer class="product-full__footer">{{ content.links }}</footer>
+</article>

@@ -1,0 +1,11 @@
+global:
+  css:
+    theme:
+      css/style.css: {}
+      css/home.css: {}
+      css/products.css: {}
+  js:
+    js/app.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

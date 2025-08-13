@@ -1,0 +1,9 @@
+/* Products (catalog) page grid */
+.products-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.25rem;margin-top:1.5rem;}
+@media (min-width:600px){.products-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));}}
+@media (min-width:1200px){.products-grid{gap:1.75rem;}}
+.products-header {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;}
+.products-header__title {margin:0;font-size:1.75rem;background:linear-gradient(90deg,#ffb347,#ff6f61);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.products-header__filters {display:flex;gap:.75rem;flex-wrap:wrap;}
+.filter-chip {background:var(--color-surface);border:1px solid rgba(255,255,255,.1);padding:.4rem .85rem;border-radius:99px;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--color-text-dim);cursor:pointer;transition:.2s;}
+.filter-chip:hover{border-color:var(--color-accent);color:var(--color-accent);} 

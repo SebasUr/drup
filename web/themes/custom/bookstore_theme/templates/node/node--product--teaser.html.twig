@@ -1,0 +1,19 @@
+{# Product teaser card (adjust content type machine name if different) #}
+<article{{ attributes.addClass('product-card') }}>
+  <div class="product-card__media">
+    {% if content.field_cover_image %}
+      {{ content.field_cover_image }}
+    {% else %}
+      <div class="placeholder">No image</div>
+    {% endif %}
+  </div>
+  <div class="product-card__body">
+    <h3 class="product-card__title"><a href="{{ url }}">{{ label }}</a></h3>
+    {% if content.field_author %}<p class="product-card__author">{{ content.field_author }}</p>{% endif %}
+    {% if teaser_summary %}<p class="product-card__summary">{{ teaser_summary }}</p>{% endif %}
+    <div class="product-card__meta">
+      {% if content.field_price %}<span class="price">{{ content.field_price }}</span>{% endif %}
+      <a class="btn btn-sm" href="{{ url }}">Details</a>
+    </div>
+  </div>
+</article>
